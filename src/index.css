@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0c10;
+  --color-surface: #111418;
+  --color-line: #26292d;
+  --color-text: #ededf0;
+  --color-muted: #9ca0a8;
+  --color-accent: #6ce5b5;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  @apply bg-background text-text font-sans;
+}
