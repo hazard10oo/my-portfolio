@@ -1,4 +1,5 @@
 import SectionHeading from "./SectionHeading";
+import Reveal from "./Reveal";
 
 type Highlight = {
   title: string;
@@ -31,7 +32,10 @@ function About() {
         <SectionHeading id="about" label="01. About" title="A bit about me" />
 
         <div className="mt-10 grid gap-10 md:grid-cols-2">
-          <div className="space-y-4 text-sm leading-7 text-muted">
+          <Reveal
+            className="space-y-4 text-sm leading-7 text-muted"
+            delay={100}
+          >
             <p>
               I'm a{" "}
               <strong className="text-text">Computer Science graduate</strong>{" "}
@@ -51,19 +55,21 @@ function About() {
               contribute, learn from experienced engineers, and grow into a
               strong frontend developer.
             </p>
-          </div>
+          </Reveal>
 
-          <ul className="grid gap-3">
-            {highlights.map((item) => (
-              <li
-                key={item.title}
-                className="rounded-lg border border-line bg-surface p-4 transition-colors hover:border-accent"
-              >
-                <h3 className="text-sm font-semibold">{item.title}</h3>
-                <p className="mt-1 text-xs text-muted">{item.description}</p>
-              </li>
-            ))}
-          </ul>
+          <Reveal delay={250}>
+            <ul className="grid gap-3">
+              {highlights.map((item) => (
+                <li
+                  key={item.title}
+                  className="rounded-lg border border-line bg-surface p-4 transition-colors hover:border-accent"
+                >
+                  <h3 className="text-sm font-semibold">{item.title}</h3>
+                  <p className="mt-1 text-xs text-muted">{item.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </div>
     </section>
