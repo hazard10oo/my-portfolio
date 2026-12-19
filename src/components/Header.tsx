@@ -18,7 +18,7 @@ function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 border-b border-line bg-background">
+    <header className="sticky top-0 z-10 border-b border-line bg-background">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <a href="#" className="text-xl font-bold tracking-tight text-text">
           Mohamed<span className="text-accent">.</span>
