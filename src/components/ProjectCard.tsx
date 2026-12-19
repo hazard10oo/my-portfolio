@@ -11,6 +11,7 @@ function ProjectCard({ project }: ProjectCardProps) {
       {project.image ? (
         <img
           src={project.image}
+          loading="lazy"
           alt={`Screenshot of ${project.title}`}
           className="aspect-video w-full object-cover"
         />
@@ -42,7 +43,7 @@ function ProjectCard({ project }: ProjectCardProps) {
         <div className="mt-auto flex gap-3 pt-5">
           <a
             href={project.codeUrl}
-            target="_blank"
+            target={project.codeUrl.startsWith("http") ? "_blank" : undefined}
             rel="noreferrer"
             className="flex items-center gap-2 rounded-md border border-line px-3 py-1.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"
           >
@@ -51,7 +52,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           </a>
           <a
             href={project.demoUrl}
-            target="_blank"
+            target={project.demoUrl.startsWith("http") ? "_blank" : undefined}
             rel="noreferrer"
             className="flex items-center gap-2 rounded-md border border-line px-3 py-1.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"
           >

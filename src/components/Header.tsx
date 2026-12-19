@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 type NavLink = {
@@ -16,6 +16,34 @@ const links: NavLink[] = [
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeId, setActiveId] = useState("");
+
+  useEffect(() => {
+    const ids = links.map((link) => link.href.slice(1));
+
+    function updateActiveLink() {
+      const isAtBottom =
+        window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
+
+      if (isAtBottom) {
+        setActiveId(ids[ids.length - 1]);
+        return;
+      }
+
+      let current = "";
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= 120) {
+          current = id;
+        }
+      }
+      setActiveId(current);
+    }
+
+    updateActiveLink();
+    window.addEventListener("scroll", updateActiveLink, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveLink);
+  }, []);
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-background">
@@ -24,16 +52,22 @@ function Header() {
           Mohamed<span className="text-accent">.</span>
         </a>
 
-        <nav className="hidden gap-6 text-sm text-muted md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="transition-colors hover:text-accent"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Main" className="hidden gap-6 text-sm md:flex">
+          {links.map((link) => {
+            const isActive = activeId === link.href.slice(1);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`transition-colors hover:text-accent ${
+                  isActive ? "text-accent" : "text-muted"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <a
@@ -55,17 +89,26 @@ function Header() {
       </div>
 
       {isOpen && (
-        <nav className="flex flex-col gap-4 border-t border-line p-4 text-muted md:hidden">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="transition-colors hover:text-accent"
-              onClick={() => setIsOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav
+          aria-label="Mobile"
+          className="flex flex-col gap-4 border-t border-line p-4 md:hidden"
+        >
+          {links.map((link) => {
+            const isActive = activeId === link.href.slice(1);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`transition-colors hover:text-accent ${
+                  isActive ? "text-accent" : "text-muted"
+                }`}
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </a>
+            );
+          })}
           <a
             href="#contact"
             className="text-accent"
