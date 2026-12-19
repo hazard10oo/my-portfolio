@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 // TODO: replace these placeholders with my real links
-const EMAIL = "mailto:mohamedzeky107@example.com";
+const EMAIL = "mailto:mohamedzeky107@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/mohamed-mahmud-dev";
 const GITHUB_URL = "https://github.com/hazard10oo";
 
