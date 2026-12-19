@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# Mohamed Salah | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive, single-page personal portfolio built to showcase my projects and skills as a junior frontend developer.
 
-Currently, two official plugins are available:
+<!-- TODO: add the live demo link here after deployment -->
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech stack
 
-## React Compiler
+- React
+- TypeScript
+- Tailwind CSS (v4)
+- Vite
+- lucide-react (icons)
+- Git and GitHub
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Dark, minimal design with a mint accent color
+- Single page with smooth-scrolling navigation using anchor links
+- Sticky header that highlights the active section while scrolling
+- Mobile menu built with React state
+- Reusable components, with data kept in separate typed files
+- Scroll-reveal animation built with `IntersectionObserver` (no animation library)
+- Respects `prefers-reduced-motion`
+- Semantic HTML, keyboard focus styles, and ARIA labels
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Other useful commands:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run build
+npm run lint
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
 ```
+src/
+├── components/
+│   ├── Header.tsx
+│   ├── Hero.tsx
+│   ├── About.tsx
+│   ├── Skills.tsx
+│   ├── Projects.tsx
+│   ├── ProjectCard.tsx
+│   ├── Services.tsx
+│   ├── Contact.tsx
+│   ├── Footer.tsx
+│   ├── SectionHeading.tsx
+│   └── Reveal.tsx
+├── data/
+│   ├── skills.ts
+│   ├── projects.ts
+│   └── services.ts
+├── App.tsx
+├── main.tsx
+└── index.css
+```
+
+## What I learned
+
+- Building a layout with Tailwind CSS utility classes and a custom theme
+- Typing props and data with TypeScript
+- Using `useState` and `useEffect` for the mobile menu and active link
+- Creating reusable components and rendering lists with `.map()`
+- Observing elements with `IntersectionObserver` for scroll animations
+- Making a site responsive and accessible
+- Working with Git and GitHub, with a commit for each feature
