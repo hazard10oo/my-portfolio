@@ -15,11 +15,11 @@ export const projects: Project[] = [
     title: "Movie Explorer",
     description:
       "A movie browsing app built with the TMDB API. It has a hero of trending titles, genre filters, search, and a watchlist.",
-    // TODO: confirm the real tags used in the project
+
     tags: ["React", "JavaScript", "REST APIs"],
-    // TODO: add the real GitHub repository URL
+
     codeUrl: "https://github.com/hazard10oo/movie-explorer.git",
-    // TODO: add the real live demo URL
+
     demoUrl: "https://movie-explorer-hazard11.vercel.app/",
     image: "/movie-explorer.png",
   },
