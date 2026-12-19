@@ -23,24 +23,4 @@ export const projects: Project[] = [
     demoUrl: "https://movie-explorer-hazard11.vercel.app/",
     image: `${import.meta.env.BASE_URL}movie-explorer.png`,
   },
-  {
-    id: 2,
-    title: "Project Two — Your title here",
-    description:
-      "Placeholder. A great spot for an app that fetches data from an API and shows it in a clean interface.",
-    tags: ["React", "JavaScript", "CSS"],
-    codeUrl: "#",
-    demoUrl: "#",
-    isPlaceholder: true,
-  },
-  {
-    id: 3,
-    title: "Project Three — Your title here",
-    description:
-      "Placeholder. Showcase an interactive project here, like a dashboard or a task manager built with React hooks.",
-    tags: ["React", "TypeScript", "Tailwind CSS"],
-    codeUrl: "#",
-    demoUrl: "#",
-    isPlaceholder: true,
-  },
 ];
