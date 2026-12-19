@@ -21,7 +21,7 @@ export const projects: Project[] = [
     codeUrl: "https://github.com/hazard10oo/movie-explorer.git",
 
     demoUrl: "https://movie-explorer-hazard11.vercel.app/",
-    image: "/movie-explorer.png",
+    image: `${import.meta.env.BASE_URL}movie-explorer.png`,
   },
   {
     id: 2,
