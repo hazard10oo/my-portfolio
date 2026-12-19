@@ -2,7 +2,7 @@
 
 A responsive, single-page personal portfolio built to showcase my projects and skills as a junior frontend developer.
 
-<!-- TODO: add the live demo link here after deployment -->
+https://hazard10oo.github.io/my-portfolio/
 
 ## Tech stack
 
