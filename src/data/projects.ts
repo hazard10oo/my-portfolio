@@ -11,6 +11,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 2,
+    title: "Nexa",
+    description:
+      "A business management dashboard for projects, tasks and clients. It has live stats, global search, deadline notifications, and clients loaded from a public REST API.",
+
+    tags: ["React", "JavaScript", "Tailwind CSS", "REST APIs"],
+
+    codeUrl: "https://github.com/hazard10oo/nexa.git",
+
+    demoUrl: "https://nexa-nu-wheat.vercel.app/",
+    image: `${import.meta.env.BASE_URL}nexa.png`,
+  },
+  {
     id: 1,
     title: "Movie Explorer",
     description:
