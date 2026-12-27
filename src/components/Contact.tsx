@@ -1,19 +1,48 @@
+import { useRef } from "react";
+import { useReveal } from "../hooks/useReveal";
+import { gsap, useGSAP } from "../lib/gsap";
 import { links } from "../data/links";
 
 const outline =
   "flex h-14 items-center rounded-full border-[1.5px] border-ink px-6 font-bold";
 
 function Contact() {
+  const ref = useRef<HTMLElement>(null);
+  useReveal(ref);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-card]", {
+          scale: 0.96,
+          autoAlpha: 0,
+          duration: 0.8,
+          scrollTrigger: {
+            trigger: "[data-card]",
+            start: "top 85%",
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: ref },
+  );
+
   return (
     <section
+      ref={ref}
       id="contact"
       aria-labelledby="contact-title"
       className="mx-auto max-w-[1440px] scroll-mt-[88px] px-6 py-24 lg:px-16"
     >
-      <p className="font-mono text-sm text-muted">(05) Contact</p>
+      <p data-reveal className="font-mono text-sm text-muted">
+        (05) Contact
+      </p>
 
-      <div className="mt-6 rounded-[28px] bg-lime p-6 sm:p-12">
+      <div data-card className="mt-6 rounded-[28px] bg-lime p-6 sm:p-12">
         <h2
+          data-reveal
           id="contact-title"
           className="text-[44px] leading-none font-extrabold tracking-[-0.04em] sm:text-[76px]"
         >

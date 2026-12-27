@@ -1,14 +1,40 @@
+import { useRef } from "react";
+import { useReveal } from "../hooks/useReveal";
+import { gsap, useGSAP } from "../lib/gsap";
 import { services } from "../data/services";
 
 function Services() {
+  const ref = useRef<HTMLElement>(null);
+  useReveal(ref);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("li", {
+          y: 50,
+          autoAlpha: 0,
+          stagger: 0.1,
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: "ul", start: "top 85%", once: true },
+        });
+      });
+    },
+    { scope: ref },
+  );
+
   return (
     <section
+      ref={ref}
       id="services"
       aria-labelledby="services-title"
       className="mx-auto max-w-[1440px] scroll-mt-[88px] px-6 py-24 lg:px-16"
     >
-      <p className="font-mono text-sm text-muted">(04) Services</p>
+      <p data-reveal className="font-mono text-sm text-muted">
+        (04) Services
+      </p>
       <h2
+        data-reveal
         id="services-title"
         className="mt-4 text-[40px] font-extrabold tracking-[-0.04em] sm:text-[64px]"
       >

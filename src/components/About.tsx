@@ -1,3 +1,6 @@
+import { useRef } from "react";
+import { useReveal } from "../hooks/useReveal";
+import { gsap, useGSAP, SplitText } from "../lib/gsap";
 const highlights = [
   {
     title: "Passion",
@@ -15,13 +18,54 @@ const highlights = [
 ];
 
 function About() {
+  const ref = useRef<HTMLElement>(null);
+  useReveal(ref);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        SplitText.create("h2", {
+          type: "words",
+          autoSplit: true,
+          onSplit: (split) =>
+            gsap.from(split.words, {
+              y: 16,
+              opacity: 0.15,
+              stagger: 0.1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "h2",
+                start: "top 80%",
+                end: "bottom 50%",
+                scrub: true,
+              },
+            }),
+        });
+
+        gsap.from("[data-line]", {
+          scaleX: 0,
+          transformOrigin: "left",
+          stagger: 0.15,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: { trigger: "ul", start: "top 85%", once: true },
+        });
+      });
+    },
+    { scope: ref },
+  );
+
   return (
     <section
+      ref={ref}
       id="about"
       aria-labelledby="about-title"
       className="mx-auto max-w-[1440px] scroll-mt-[88px] px-6 py-24 lg:px-16"
     >
-      <p className="font-mono text-sm text-muted">(02) About</p>
+      <p data-reveal className="font-mono text-sm text-muted">
+        (02) About
+      </p>
 
       <h2
         id="about-title"
@@ -34,7 +78,12 @@ function About() {
 
       <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {highlights.map((item, index) => (
-          <li key={item.title} className="border-t-[1.5px] border-ink pt-4">
+          <li key={item.title} className="relative pt-4">
+            <span
+              data-line
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[1.5px] bg-ink"
+            />
             <span className="font-mono text-[13px] text-muted">
               {String(index + 1).padStart(2, "0")}
             </span>

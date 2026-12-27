@@ -1,15 +1,41 @@
+import { useRef } from "react";
+import { useReveal } from "../hooks/useReveal";
+import { gsap, useGSAP } from "../lib/gsap";
 import { projects } from "../data/projects";
 
 function Work() {
+  const ref = useRef<HTMLElement>(null);
+  useReveal(ref);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("li", {
+          y: 40,
+          autoAlpha: 0,
+          stagger: 0.12,
+          clearProps: "all",
+          scrollTrigger: { trigger: "ul", start: "top 85%", once: true },
+        });
+      });
+    },
+    { scope: ref },
+  );
+
   return (
     <section
+      ref={ref}
       id="work"
       aria-labelledby="work-title"
       className="mx-auto max-w-[1440px] scroll-mt-[88px] px-6 py-24 lg:px-16"
     >
-      <p className="font-mono text-sm text-muted">(01) Work</p>
+      <p data-reveal className="font-mono text-sm text-muted">
+        (01) Work
+      </p>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <h2
+          data-reveal
           id="work-title"
           className="text-[40px] font-extrabold tracking-[-0.04em] sm:text-[56px]"
         >

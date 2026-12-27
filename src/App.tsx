@@ -1,3 +1,4 @@
+import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
@@ -9,6 +10,8 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 function App() {
+  useSmoothScroll();
+
   return (
     <>
       <Navbar />
