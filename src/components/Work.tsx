@@ -1,0 +1,83 @@
+import { projects } from "../data/projects";
+
+function Work() {
+  return (
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      className="mx-auto max-w-[1440px] scroll-mt-[88px] px-6 py-24 lg:px-16"
+    >
+      <p className="font-mono text-sm text-muted">(01) Work</p>
+      <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+        <h2
+          id="work-title"
+          className="text-[40px] font-extrabold tracking-[-0.04em] sm:text-[56px]"
+        >
+          Selected work
+        </h2>
+        <p className="font-mono text-sm text-muted">
+          ({projects.length} projects)
+        </p>
+      </div>
+
+      <ul className="mt-10">
+        {projects.map((project, index) => (
+          <li
+            key={project.id}
+            className="group relative grid gap-4 border-b border-ink/20 px-4 py-8 transition-colors duration-300 focus-within:rounded-[20px] focus-within:bg-ink focus-within:text-cream hover:rounded-[20px] hover:bg-ink hover:text-cream sm:px-7 lg:min-h-[176px] lg:grid-cols-[76px_1fr_1fr_64px] lg:items-center"
+          >
+            <span className="font-mono text-sm">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <h3 className="text-[36px] leading-tight font-extrabold tracking-[-0.04em] sm:text-[44px] xl:text-[58px]">
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="after:absolute after:inset-0"
+              >
+                {project.title}
+              </a>
+            </h3>
+
+            <div>
+              <p className="opacity-80">{project.description}</p>
+              <p className="mt-2 font-mono text-[13px] opacity-80">
+                {project.tags.join(" · ")}
+              </p>
+              <a
+                href={project.codeUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.title} code on GitHub`}
+                className="relative z-10 inline-flex min-h-11 items-center font-bold underline group-focus-within:outline-lime group-hover:outline-lime"
+              >
+                Code
+              </a>
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt=""
+                  width={300}
+                  height={190}
+                  loading="lazy"
+                  className="mt-2 hidden aspect-[300/190] w-full max-w-[300px] rounded-xl object-cover pointer-coarse:block"
+                />
+              )}
+            </div>
+
+            <span
+              aria-hidden="true"
+              className="flex size-16 items-center justify-center rounded-full border-[1.5px] border-current text-xl group-focus-within:border-lime group-focus-within:bg-lime group-focus-within:text-ink group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
+            >
+              ↗
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default Work;
