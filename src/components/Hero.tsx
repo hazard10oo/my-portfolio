@@ -53,7 +53,7 @@ function Hero() {
     <section
       ref={sectionRef}
       aria-labelledby="hero-title"
-      className="relative mx-auto max-w-[1440px] px-6 pt-10 pb-20 lg:px-16"
+      className="relative mx-auto max-w-[1440px] px-6 pt-28 pb-20 lg:px-16"
     >
       <p className="font-mono text-sm text-muted">
         (Junior frontend developer — Egypt)
@@ -71,7 +71,7 @@ function Hero() {
 
       <div
         data-badge
-        className="absolute top-16 right-6 flex size-24 -rotate-8 flex-col items-center justify-center rounded-full bg-lime text-center text-sm leading-tight font-bold max-sm:static max-sm:mt-6 lg:right-16 lg:size-[132px] lg:text-base"
+        className="on-lime absolute top-32 right-6 flex size-24 -rotate-8 flex-col items-center justify-center rounded-full bg-lime text-center text-sm leading-tight font-bold max-sm:static max-sm:mt-6 lg:right-16 lg:size-[132px] lg:text-base"
       >
         <span
           aria-hidden="true"

@@ -43,7 +43,7 @@ function Marquee() {
   return (
     <div
       ref={rootRef}
-      className="flex h-[76px] items-center overflow-hidden bg-ink text-[28px] font-bold text-lime"
+      className="on-ink flex h-[76px] items-center overflow-hidden bg-ink text-[28px] font-bold text-lime"
     >
       <div data-track className="flex w-max">
         {/* two copies for the seamless loop */}

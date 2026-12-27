@@ -53,7 +53,7 @@ function Work() {
           <li
             key={project.id}
             data-image={project.image}
-            className="group relative grid gap-4 border-b border-ink/20 px-4 py-8 transition-colors duration-300 focus-within:rounded-[20px] focus-within:bg-ink focus-within:text-cream hover:rounded-[20px] hover:bg-ink hover:text-cream sm:px-7 lg:min-h-[176px] lg:grid-cols-[76px_1fr_1fr_64px] lg:items-center"
+            className="group relative grid gap-4 border-b border-ink/20 px-4 py-8 transition-colors duration-300 has-focus-visible:rounded-[20px] has-focus-visible:bg-ink has-focus-visible:text-cream hover:rounded-[20px] hover:bg-ink hover:text-cream sm:px-7 lg:min-h-[176px] lg:grid-cols-[76px_1fr_1fr_64px] lg:items-center"
           >
             <span className="font-mono text-sm">
               {String(index + 1).padStart(2, "0")}
@@ -80,7 +80,7 @@ function Work() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${project.title} code on GitHub`}
-                className="relative z-10 inline-flex min-h-11 items-center font-bold underline group-focus-within:outline-lime group-hover:outline-lime"
+                className="relative z-10 inline-flex min-h-11 items-center font-bold underline group-has-focus-visible:outline-lime group-hover:outline-lime"
               >
                 Code
               </a>
@@ -98,7 +98,7 @@ function Work() {
 
             <span
               aria-hidden="true"
-              className="flex size-16 items-center justify-center rounded-full border-[1.5px] border-current text-xl group-focus-within:border-lime group-focus-within:bg-lime group-focus-within:text-ink group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
+              className="flex size-16 items-center justify-center rounded-full border-[1.5px] border-current text-xl group-has-focus-visible:border-lime group-has-focus-visible:bg-lime group-has-focus-visible:text-night group-hover:border-lime group-hover:bg-lime group-hover:text-night"
             >
               ↗
             </span>

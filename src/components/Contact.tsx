@@ -42,7 +42,10 @@ function Contact() {
         (05) Contact
       </p>
 
-      <div data-card className="mt-6 rounded-[28px] bg-lime p-6 sm:p-12">
+      <div
+        data-card
+        className="on-lime mt-6 rounded-[28px] bg-lime p-6 sm:p-12"
+      >
         <h2
           data-reveal
           id="contact-title"

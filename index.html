@@ -2,19 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mohamed Salah | Frontend Developer</title>
+    <meta
+      name="description"
+      content="Junior frontend developer from Egypt building responsive web apps with React, TypeScript and Tailwind CSS."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mohamed Salah | Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Projects, skills and contact details."
+    />
+    <meta
+      property="og:url"
+      content="https://hazard10oo.github.io/my-portfolio/"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <meta
-      name="description"
-      content="Portfolio of Mohamed Salah, a junior frontend developer specializing in React, TypeScript and Tailwind CSS."
-    />
+    <script>
+      let theme;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch {}
+      if (
+        theme === "dark" ||
+        (!theme && matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

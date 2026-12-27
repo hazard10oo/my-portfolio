@@ -3,6 +3,7 @@
 @theme {
   --color-cream: #f2efe8;
   --color-ink: #0e0e0c;
+  --color-night: #0e0e0c;
   --color-lime: #d7f75b;
   --color-secondary: #3a3935;
   --color-muted: #5c5a53;
@@ -17,6 +18,31 @@
   --radius-card: 28px;
 }
 
+/* Dark mode: the two main colors swap places */
+.dark {
+  color-scheme: dark;
+  --color-cream: #0e0e0c;
+  --color-ink: #f2efe8;
+  --color-secondary: #d6d3ca;
+  --color-muted: #b9b6ad;
+}
+
+/* Black bands stay dark */
+.dark .on-ink {
+  --color-cream: #f2efe8;
+  --color-ink: #1c1c19;
+}
+
+/* Text on lime is always dark */
+.dark .on-lime,
+.dark #services li:hover,
+.dark #services li:focus-visible {
+  --color-cream: #f2efe8;
+  --color-ink: #0e0e0c;
+  --color-secondary: #3a3935;
+  color: var(--color-ink);
+}
+
 body {
   @apply bg-cream text-ink font-sans;
 }
@@ -28,4 +54,12 @@ body {
 
 .on-ink :focus-visible {
   outline-color: var(--color-lime);
+}
+
+#work li :focus-visible {
+  outline-color: var(--color-lime);
+}
+
+.dark #work li :focus-visible {
+  outline-color: var(--color-cream);
 }
