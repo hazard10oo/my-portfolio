@@ -1,35 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0a0c10;
-  --color-surface: #111418;
-  --color-line: #26292d;
-  --color-text: #ededf0;
-  --color-muted: #9ca0a8;
-  --color-accent: #6ce5b5;
-  --font-sans: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --animate-blink: blink 1s step-end infinite;
+  --color-cream: #f2efe8;
+  --color-ink: #0e0e0c;
+  --color-lime: #d7f75b;
+  --color-secondary: #3a3935;
+  --color-muted: #5c5a53;
+  --color-muted-dark: #b9b6ad;
+  --color-line-dark: rgb(242 239 232 / 0.18);
 
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-row: 20px;
+  --radius-card: 28px;
 }
 
 body {
-  @apply bg-background text-text font-sans;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  @apply bg-cream text-ink font-sans;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-ink);
   outline-offset: 3px;
+}
+
+.on-ink :focus-visible {
+  outline-color: var(--color-lime);
 }
