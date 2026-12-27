@@ -1,72 +1,57 @@
-import { Briefcase, Code, Mail } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
+import { links } from "../data/links";
 
-// TODO: replace these placeholders with my real links
-const EMAIL = "mailto:mohamedzeky107@gmail.com";
-const LINKEDIN_URL = "https://www.linkedin.com/in/mohamed-mahmud-dev";
-const GITHUB_URL = "https://github.com/hazard10oo";
-
-type ContactLink = {
-  label: string;
-  value: string;
-  href: string;
-  icon: LucideIcon;
-};
-
-const contactLinks: ContactLink[] = [
-  { label: "Email", value: "Send me an email", href: EMAIL, icon: Mail },
-  {
-    label: "LinkedIn",
-    value: "Connect with me",
-    href: LINKEDIN_URL,
-    icon: Briefcase,
-  },
-  { label: "GitHub", value: "See my code", href: GITHUB_URL, icon: Code },
-];
+const outline =
+  "flex h-14 items-center rounded-full border-[1.5px] border-ink px-6 font-bold";
 
 function Contact() {
   return (
-    <section className="border-t border-line py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading
-          id="contact"
-          label="05. Contact"
-          title="Let's work together"
-        />
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="mx-auto max-w-[1440px] scroll-mt-[88px] px-6 py-24 lg:px-16"
+    >
+      <p className="font-mono text-sm text-muted">(05) Contact</p>
 
-        <Reveal className="mt-10">
-          <div className="rounded-xl border border-line bg-surface p-6 md:p-8">
-            <p className="text-xl leading-8 md:text-2xl">
-              I'm currently open to Junior Frontend Developer opportunities.{" "}
-              <span className="text-accent">Let's connect!</span>
-            </p>
+      <div className="mt-6 rounded-[28px] bg-lime p-6 sm:p-12">
+        <h2
+          id="contact-title"
+          className="text-[44px] leading-none font-extrabold tracking-[-0.04em] sm:text-[76px]"
+        >
+          Let's work together.
+        </h2>
 
-            <ul className="mt-8 grid gap-3 md:grid-cols-3">
-              {contactLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
-                    rel="noreferrer"
-                    className="flex items-center gap-3 rounded-lg border border-line bg-background p-4 transition-colors hover:border-accent"
-                  >
-                    <link.icon size={18} className="text-accent" />
-                    <span>
-                      <span className="block text-sm font-semibold">
-                        {link.label}
-                      </span>
-                      <span className="block text-xs text-muted">
-                        {link.value}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <p className="text-lg text-secondary">
+            Open to Junior Frontend Developer roles.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={links.email}
+              className="flex h-14 items-center rounded-full bg-ink px-7 font-bold text-cream"
+            >
+              Email
+            </a>
+            <a href={links.cv} download className={outline}>
+              Download CV
+            </a>
+            <a
+              href={links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className={outline}
+            >
+              LinkedIn
+            </a>
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noreferrer"
+              className={outline}
+            >
+              GitHub
+            </a>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
