@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { useCursorPreview } from "../hooks/useCursorPreview";
 import { useReveal } from "../hooks/useReveal";
 import { gsap, useGSAP } from "../lib/gsap";
 import { projects } from "../data/projects";
@@ -6,6 +7,7 @@ import { projects } from "../data/projects";
 function Work() {
   const ref = useRef<HTMLElement>(null);
   useReveal(ref);
+  useCursorPreview(ref);
 
   useGSAP(
     () => {
@@ -50,6 +52,7 @@ function Work() {
         {projects.map((project, index) => (
           <li
             key={project.id}
+            data-image={project.image}
             className="group relative grid gap-4 border-b border-ink/20 px-4 py-8 transition-colors duration-300 focus-within:rounded-[20px] focus-within:bg-ink focus-within:text-cream hover:rounded-[20px] hover:bg-ink hover:text-cream sm:px-7 lg:min-h-[176px] lg:grid-cols-[76px_1fr_1fr_64px] lg:items-center"
           >
             <span className="font-mono text-sm">
@@ -102,6 +105,19 @@ function Work() {
           </li>
         ))}
       </ul>
+
+      <div
+        data-preview
+        aria-hidden="true"
+        className="pointer-events-none invisible fixed top-0 left-0 z-30 h-[190px] w-[300px] overflow-hidden rounded-xl border-[6px] border-cream bg-ink shadow-2xl"
+      >
+        <img
+          alt=""
+          width={300}
+          height={190}
+          className="size-full object-cover"
+        />
+      </div>
     </section>
   );
 }

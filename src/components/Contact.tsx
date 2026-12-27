@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { useMagnetic } from "../hooks/useMagnetic";
 import { useReveal } from "../hooks/useReveal";
 import { gsap, useGSAP } from "../lib/gsap";
 import { links } from "../data/links";
@@ -9,6 +10,7 @@ const outline =
 function Contact() {
   const ref = useRef<HTMLElement>(null);
   useReveal(ref);
+  useMagnetic(ref);
 
   useGSAP(
     () => {
@@ -55,15 +57,17 @@ function Contact() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a
+              data-magnetic
               href={links.email}
               className="flex h-14 items-center rounded-full bg-ink px-7 font-bold text-cream"
             >
               Email
             </a>
-            <a href={links.cv} download className={outline}>
+            <a data-magnetic href={links.cv} download className={outline}>
               Download CV
             </a>
             <a
+              data-magnetic
               href={links.linkedin}
               target="_blank"
               rel="noreferrer"
@@ -72,6 +76,7 @@ function Contact() {
               LinkedIn
             </a>
             <a
+              data-magnetic
               href={links.github}
               target="_blank"
               rel="noreferrer"
